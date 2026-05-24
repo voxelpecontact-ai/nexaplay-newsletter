@@ -1,0 +1,39 @@
+const express = require("express");
+const cors = require("cors");
+const fs = require("fs");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const DB_FILE = "./db.json";
+
+function readDB() {
+  return JSON.parse(fs.readFileSync(DB_FILE));
+}
+
+function writeDB(data) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+}
+
+/* 💌 Ajouter email */
+app.post("/subscribe", (req, res) => {
+  const db = readDB();
+
+  db.subscribers.push({
+    email: req.body.email,
+    date: new Date().toISOString()
+  });
+
+  witeDB(db);
+
+  res.send("OK 💌 Abonné ajouté");
+});
+
+/* 📋 voir abonnés (pour toi uniquement) */
+app.get("/subscribers", (req, res) => {
+  res.json(readDB().subscribers);
+});
+
+app.listen(3000, () => {
+  co

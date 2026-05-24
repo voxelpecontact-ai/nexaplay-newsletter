@@ -1,0 +1,16 @@
+{
+  "subscribers": [],
+  "messages": [],
+  "automations": [],
+  "analytics": {
+    "emailsSent": 0,
+    "opens": 0,
+    "clicks": 0
+  },
+  "thankYouUrl": "Nexplaypro.netlify.app/thank",
+  "segments": {
+    "new": [],
+    "premium": [],
+    "inactive": []
+  }
+}
